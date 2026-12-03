@@ -69,7 +69,7 @@ const catPathOf = (c: any) => (!c?.slug ? '' : c.parent?.slug ? `${c.parent.slug
 
 // ── Post view helpers ──
 const cover = computed(() => strapiMedia(post.value?.coverImage, post.value?.coverUrl))
-const date = computed(() => post.value?.publishedDate ? new Date(post.value.publishedDate).toLocaleDateString(locale.value === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '')
+const date = computed(() => post.value?.publishedDate ? new Date(post.value.publishedDate).toLocaleDateString(locale.value === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '')
 const toc = computed(() => tocFromHtml(`${addHeadingIds(post.value?.content)}${addHeadingIds(post.value?.contentTwo)}`))
 const readingTime = computed(() => {
   const text = `${post.value?.content || ''} ${post.value?.contentTwo || ''}`.replace(/<[^>]+>/g, ' ')

@@ -2,6 +2,7 @@
 import { computed } from "vue";
 
 const props = defineProps<{ post: any; featured?: boolean }>();
+const { locale } = useI18n();
 
 const catPath = computed(() => {
   const c = props.post?.category;
@@ -17,10 +18,13 @@ const cover = computed(() =>
 );
 const date = computed(() =>
   props.post?.publishedDate
-    ? new Date(props.post.publishedDate).toLocaleDateString("en-US", {
+    ? // publishedDate is date-only ("2026-02-09" = midnight UTC): format it in UTC,
+      // or US visitors see the day before.
+      new Date(props.post.publishedDate).toLocaleDateString(locale.value === "es" ? "es-US" : "en-US", {
         month: "short",
         day: "numeric",
         year: "numeric",
+        timeZone: "UTC",
       })
     : ""
 );
