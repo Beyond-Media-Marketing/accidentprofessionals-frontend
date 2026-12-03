@@ -20,8 +20,10 @@ const date = computed(() =>
   props.post?.publishedDate
     ? // publishedDate is date-only ("2026-02-09" = midnight UTC): format it in UTC,
       // or US visitors see the day before.
+      // Spanish uses the full "13 de febrero de 2026" form (AP's Spanish copy review);
+      // English keeps the short "Feb 13, 2026".
       new Date(props.post.publishedDate).toLocaleDateString(locale.value === "es" ? "es-US" : "en-US", {
-        month: "short",
+        month: locale.value === "es" ? "long" : "short",
         day: "numeric",
         year: "numeric",
         timeZone: "UTC",
