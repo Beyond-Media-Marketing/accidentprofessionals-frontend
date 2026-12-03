@@ -157,6 +157,14 @@ export default defineEventHandler(async (event) => {
     .filter(([, v]) => v)
     .map(([k, v]) => `- **${k}:** ${v}`)
 
+  // What the link owner contributes to ClickUp (see REP_CLICKUP in clickupFields.ts).
+  const owner = rep ? REP_CLICKUP[rep] : undefined
+  const ORIGINATOR_TYPE_LABELS: Record<string, string> = {
+    'brand-ambassador': 'Brand Ambassador',
+    'employee-referral': 'Employee Referral',
+    'marketing-affiliates': 'Marketing Affiliates',
+  }
+
   const description = [
     `**Name:** ${name}`,
     `**Phone:** ${body.dialCode || '+1'} ${phone}`,
@@ -195,11 +203,13 @@ export default defineEventHandler(async (event) => {
         ? `${known?.name ?? rep}${slugIsUnknown ? '  ⚠️ NOT ON ROSTER — check the link' : ''}${repIsInactive ? '  ⚠️ marked INACTIVE in the CMS' : ''}`
         : 'direct (no rep link)'
     }`,
+    ...(owner?.email ? [`**Submitter email:** ${owner.email}`] : []),
+    ...(owner?.type ? [`**Originator type:** ${ORIGINATOR_TYPE_LABELS[owner.type]}`] : []),
     `**Language:** ${locale === 'es' ? 'Spanish' : 'English'}`,
     `**Page:** ${body.pageTitle || '—'}`,
     ...(utmLines.length ? ['', '**Campaign:**', ...utmLines] : []),
     '',
-    `**Consent given:** yes — ${new Date().toISOString()}`,
+    `**Consent given:** yes (Web form) — ${new Date().toISOString()}`,
   ].join('\n')
 
   // Language tag so EN/ES stay separable now that both land in one list.
@@ -238,6 +248,7 @@ export default defineEventHandler(async (event) => {
   // Consent: a checkbox plus the timestamp it was given — both are compliance evidence.
   customFields.push({ id: CF.consentCheckbox, value: true })
   customFields.push({ id: CF.consentGivenOn, value: Date.now() })
+  customFields.push({ id: CF.consentMethod, value: CONSENT_METHOD_WEB_FORM })
 
   const accidentMs = toEpochMs(String(body.accidentDate || ''))
   if (accidentMs !== null) customFields.push({ id: CF.dateOfAccident, value: accidentMs })
@@ -246,10 +257,12 @@ export default defineEventHandler(async (event) => {
   const stateId = STATE_OPTION_IDS[state]
   if (stateId) put(CF.accidentState, stateId)
 
-  // labels → an ARRAY of option uuids. Reps without a confirmed option are left
-  // unset here on purpose; the rep tag still carries the attribution.
-  const originatorId = rep ? ORIGINATOR_OPTION_IDS[rep] : undefined
-  if (originatorId) customFields.push({ id: CF.originator, value: [originatorId] })
+  // Link owner → Originator(s) Name, Submitter Email and Originator Type. Owners
+  // without a confirmed value leave that field unset; the rep tag still carries
+  // attribution. Originator(s) Name is a labels field, so it takes an ARRAY of ids.
+  if (owner?.originator) customFields.push({ id: CF.originator, value: [owner.originator] })
+  if (owner?.email && isEmail(owner.email)) put(CF.submitterEmail, owner.email)
+  if (owner?.type) put(CF.originatorType, ORIGINATOR_TYPE_OPTION_IDS[owner.type])
 
   // Out-of-state intake fields — the same ones the ClickUp "Out of State Lead Form"
   // fills. Every one of them is also written into the task description above.
@@ -285,7 +298,7 @@ export default defineEventHandler(async (event) => {
   // ClickUp validates phone/email values and rejects the WHOLE task over one it
   // doesn't like (e.g. a mistyped number). Never lose the lead to that: retry once
   // without those fields — the raw values are still in the description.
-  const STRICT = new Set<string>([CF.phone, CF.email])
+  const STRICT = new Set<string>([CF.phone, CF.email, CF.submitterEmail])
   let task = await createTask(customFields)
   if (!task?.id && customFields.some((f) => STRICT.has(f.id))) {
     task = await createTask(customFields.filter((f) => !STRICT.has(f.id)))
