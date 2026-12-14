@@ -34,6 +34,35 @@ function splitName(full: string): { first: string; last: string } {
 }
 
 /** ClickUp `date` fields take epoch MILLISECONDS; a bad string must not be sent. */
+/**
+ * The AP team's day for a moment in time: 4:00 AM Atlanta time on the Atlanta
+ * calendar day. That is how ClickUp itself stores a date their team picks by
+ * hand (their hand-picked dates sit at 09:00 UTC in winter and 08:00 UTC in
+ * summer), so this field shows the Georgia date like their other dates do. Sent
+ * as the exact moment, a 1:36 PM ET consent displayed as the next day for them.
+ */
+const ATLANTA = 'America/New_York'
+function atlantaOffsetMs(at: number): number {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: ATLANTA, hourCycle: 'h23',
+      year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric',
+    }).formatToParts(at).map((x) => [x.type, x.value]),
+  )
+  const asUtc = Date.UTC(+p.year!, +p.month! - 1, +p.day!, +p.hour!, +p.minute!, +p.second!)
+  return asUtc - Math.floor(at / 1000) * 1000 // e.g. -5h (EST) or -4h (EDT)
+}
+function atlantaDayMs(at = Date.now()): number {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', { timeZone: ATLANTA, year: 'numeric', month: 'numeric', day: 'numeric' })
+      .formatToParts(at).map((x) => [x.type, x.value]),
+  )
+  const fourAmAsUtc = Date.UTC(+p.year!, +p.month! - 1, +p.day!, 4)
+  let ms = fourAmAsUtc - atlantaOffsetMs(fourAmAsUtc)
+  ms = fourAmAsUtc - atlantaOffsetMs(ms) // second pass settles the offset on DST-change days
+  return ms
+}
+
 function toEpochMs(value: string): number | null {
   if (!value) return null
   const ms = Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00Z` : value)
@@ -247,7 +276,8 @@ export default defineEventHandler(async (event) => {
 
   // Consent: a checkbox plus the timestamp it was given — both are compliance evidence.
   customFields.push({ id: CF.consentCheckbox, value: true })
-  customFields.push({ id: CF.consentGivenOn, value: Date.now() })
+  // The exact consent moment stays in the description; the field holds the Atlanta day.
+  customFields.push({ id: CF.consentGivenOn, value: atlantaDayMs() })
   customFields.push({ id: CF.consentMethod, value: CONSENT_METHOD_WEB_FORM })
 
   const accidentMs = toEpochMs(String(body.accidentDate || ''))
