@@ -132,12 +132,17 @@ export const CONSENT_METHOD_WEB_FORM = '14fb771b-2b24-47ae-91b7-70f55bc92a61' //
  *     API can't create one. Add it in ClickUp, then paste its id here.
  *   - guadalupe-ramirez: no email, because the sheet marks the one listed as a
  *     guess (it belongs to "Guadalupe Arenas").
+ *   - devora-garcia: no Originator(s) Name option; "Devora Perez" exists, unconfirmed.
+ *   - alexander-burgos: no type yet; AP listed "Internal Team", not a ClickUp option.
  * Originator Type comes from the AP team's final sheet (Dec 2026).
  */
 export const REP_CLICKUP: Record<string, { originator?: string; email?: string; type?: OriginatorType }> = {
   'abraham-lemus': { originator: '298c922d-89bf-4f1f-9bbe-72e1ab80dd64', type: 'marketing-affiliates' },
+  'adriana-diaz': { originator: 'd88f7f04-f949-4d0b-a1d9-f5e56b9f494f', email: 'adriana@accidentprofessionals.com', type: 'brand-ambassador' },
+  'alexander-burgos': { originator: 'cd64667b-594b-45ad-93e7-b3e2065fe8ad', email: 'alexander.burgos@accidentprofessionals.com' },  // type pending: AP said "Internal Team", which is not a ClickUp option
   'anabel-pire': { originator: '390714b5-3faf-4284-8632-49b6591aae81', type: 'marketing-affiliates' },
   'angel-s-body-shop': { originator: 'b33564de-097f-4ffd-bf66-72d9f0f37c5d', type: 'marketing-affiliates' },
+  'angely-cantillo': { originator: '25df0fa8-0e95-4d80-9220-66c1ccdf8e3e', email: 'angely@accidentprofessionals.com', type: 'brand-ambassador' },
   'anyela-escalante': { originator: 'c6c05313-3185-4f63-8159-5c0f55f81347', type: 'marketing-affiliates' },
   'auto-revive-center-ramon': { originator: '140deff0-846d-4050-b50c-7126e419ed02', type: 'marketing-affiliates' },
   'carina-aspiazu': { originator: '4456f27a-0209-48ca-98f8-0c2a358dd44d', email: 'carina.aspiazu@accidentprofessionals.com', type: 'brand-ambassador' },  // ClickUp: Carina (Marta) Azpiazu
@@ -147,7 +152,9 @@ export const REP_CLICKUP: Record<string, { originator?: string; email?: string; 
   'daglymar-barrera': { originator: '09a57b15-fa91-4907-823e-fa9cee8ca1cd', type: 'marketing-affiliates' },
   'dainery-rivero': { originator: 'e0e85dba-14b2-410c-b88f-b05c3bb30718', type: 'marketing-affiliates' },
   'daniela-de-jongh': { originator: '82700418-f46d-4012-a846-ff4faf4d8888', email: 'daniela.dejongh@accidentprofessionals.com', type: 'brand-ambassador' },
+  'devora-garcia': { email: 'devora@accidentprofessionals.com', type: 'brand-ambassador' },  // ClickUp: NO OPTION IN CLICKUP ("Devora Perez" exists: same person?)
   'deyaneth-flores': { originator: 'aef89a35-7d2c-461d-a4c5-30c1c64f78fd', type: 'marketing-affiliates' },
+  'deymi-perez': { originator: '047443ea-d4dd-429d-8cc5-9020ad227bb1', email: 'deymi@accidentprofessionals.com', type: 'brand-ambassador' },
   'diana-herrera': { originator: '4cdffcf8-e271-4c84-9ca1-8ebdebf6be17', email: 'diana@accidentprofessionals.com', type: 'brand-ambassador' },
   'elaine-diaz': { originator: '2e4558bc-b997-4b60-a2df-29e8097ace32', email: 'elaine@accidentprofessionals.com', type: 'brand-ambassador' },
   'eliana-azuaje': { originator: '0006d5d4-e438-4bb1-8615-21dcd576e3f7', email: 'eliana@accidentprofessionals.com', type: 'brand-ambassador' },  // ClickUp: Eliana
@@ -167,6 +174,7 @@ export const REP_CLICKUP: Record<string, { originator?: string; email?: string; 
   'm-and-d-body-shop-damian': { originator: '71978834-bc7d-4704-b5e7-63d435b768bb', type: 'marketing-affiliates' },
   'magally': { type: 'brand-ambassador' },  // ClickUp: NO OPTION IN CLICKUP
   'maloa-morales': { originator: '3d076319-295f-4e36-a6e1-b3b667662f07', email: 'maloa@accidentprofessionals.com', type: 'brand-ambassador' },
+  'maria-vera': { originator: 'bc97149f-bc0d-4158-90e0-932623e1d784', email: 'maria@accidentprofessionals.com', type: 'brand-ambassador' },
   'mariam-urbina': { originator: '4c890251-1d84-41a5-8909-beb843ebbe68', type: 'marketing-affiliates' },
   'martha-cordoba': { originator: 'd65de252-82e4-42a3-9f54-9a5d69af862a', email: 'martha@accidentprofessionals.com', type: 'marketing-affiliates' },
   'mayarit': { originator: 'b7533039-559b-42b7-960f-7905b5593d66', type: 'marketing-affiliates' },
@@ -174,6 +182,8 @@ export const REP_CLICKUP: Record<string, { originator?: string; email?: string; 
   'purvis-presha': { originator: '42208407-b9ab-4363-92a7-9d5a433437a8', type: 'marketing-affiliates' },
   'rita-finol': { originator: 'd25a84ff-f4ec-4a76-856a-24ed1d599b7c', email: 'promo@accidentprofessionals.com', type: 'brand-ambassador' },
   'rosario-viera': { originator: '5df51c52-a7df-463c-ab98-643c5929b9c2', email: 'rosario@accidentprofessionals.com', type: 'brand-ambassador' },
+  'sairis-ochoa': { originator: '414374f0-08a0-4c5a-a7e5-0e4ef88748a7', email: 'sairis@accidentprofessionals.com', type: 'brand-ambassador' },
+  'sara-naranjo': { originator: '537a50dc-209c-4139-9a37-b7860836ba14', email: 'sara.naranjo@accidentprofessionals.com', type: 'brand-ambassador' },
   'valeria-medina': { originator: '869e56bb-5f31-46f9-aaf9-75cc397511cb', type: 'brand-ambassador' },
   'yadira-cortez': { originator: 'dd1fd52f-43ea-43dc-9470-995c6ff167f6', email: 'yadira@accidentprofessionals.com', type: 'brand-ambassador' },
   'yessika-paez': { originator: 'b63ab70d-17f3-4008-92e1-f895e3c95605', email: 'operations@accidentprofessionals.com', type: 'employee-referral' },
