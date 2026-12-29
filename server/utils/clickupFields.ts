@@ -132,14 +132,14 @@ export const CONSENT_METHOD_WEB_FORM = '14fb771b-2b24-47ae-91b7-70f55bc92a61' //
  *     API can't create one. Add it in ClickUp, then paste its id here.
  *   - guadalupe-ramirez: no email, because the sheet marks the one listed as a
  *     guess (it belongs to "Guadalupe Arenas").
- *   - devora-garcia: no Originator(s) Name option; "Devora Perez" exists, unconfirmed.
- *   - alexander-burgos: no type yet; AP listed "Internal Team", not a ClickUp option.
+ *   - devora-garcia: uses the option first named "Devora Perez" (AP confirmed same
+ *     person and renamed it to "Devora Garcia"; the option id is unchanged).
  * Originator Type comes from the AP team's final sheet (Dec 2026).
  */
 export const REP_CLICKUP: Record<string, { originator?: string; email?: string; type?: OriginatorType }> = {
   'abraham-lemus': { originator: '298c922d-89bf-4f1f-9bbe-72e1ab80dd64', type: 'marketing-affiliates' },
   'adriana-diaz': { originator: 'd88f7f04-f949-4d0b-a1d9-f5e56b9f494f', email: 'adriana@accidentprofessionals.com', type: 'brand-ambassador' },
-  'alexander-burgos': { originator: 'cd64667b-594b-45ad-93e7-b3e2065fe8ad', email: 'alexander.burgos@accidentprofessionals.com' },  // type pending: AP said "Internal Team", which is not a ClickUp option
+  'alexander-burgos': { originator: 'cd64667b-594b-45ad-93e7-b3e2065fe8ad', email: 'alexander.burgos@accidentprofessionals.com', type: 'employee-referral' },
   'anabel-pire': { originator: '390714b5-3faf-4284-8632-49b6591aae81', type: 'marketing-affiliates' },
   'angel-s-body-shop': { originator: 'b33564de-097f-4ffd-bf66-72d9f0f37c5d', type: 'marketing-affiliates' },
   'angely-cantillo': { originator: '25df0fa8-0e95-4d80-9220-66c1ccdf8e3e', email: 'angely@accidentprofessionals.com', type: 'brand-ambassador' },
@@ -152,7 +152,7 @@ export const REP_CLICKUP: Record<string, { originator?: string; email?: string; 
   'daglymar-barrera': { originator: '09a57b15-fa91-4907-823e-fa9cee8ca1cd', type: 'marketing-affiliates' },
   'dainery-rivero': { originator: 'e0e85dba-14b2-410c-b88f-b05c3bb30718', type: 'marketing-affiliates' },
   'daniela-de-jongh': { originator: '82700418-f46d-4012-a846-ff4faf4d8888', email: 'daniela.dejongh@accidentprofessionals.com', type: 'brand-ambassador' },
-  'devora-garcia': { email: 'devora@accidentprofessionals.com', type: 'brand-ambassador' },  // ClickUp: NO OPTION IN CLICKUP ("Devora Perez" exists: same person?)
+  'devora-garcia': { originator: 'f871503b-d122-45eb-9c7e-053b31104205', email: 'devora@accidentprofessionals.com', type: 'brand-ambassador' },
   'deyaneth-flores': { originator: 'aef89a35-7d2c-461d-a4c5-30c1c64f78fd', type: 'marketing-affiliates' },
   'deymi-perez': { originator: '047443ea-d4dd-429d-8cc5-9020ad227bb1', email: 'deymi@accidentprofessionals.com', type: 'brand-ambassador' },
   'diana-herrera': { originator: '4cdffcf8-e271-4c84-9ca1-8ebdebf6be17', email: 'diana@accidentprofessionals.com', type: 'brand-ambassador' },
